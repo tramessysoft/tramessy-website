@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async"
 import PageHero from "../../components/helpingComp/PageHero"
 
 export default function TermsOfService() {
