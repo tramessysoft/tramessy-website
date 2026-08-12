@@ -21,23 +21,49 @@
   <meta property="og:url" content="https://tramessy.com" />
   <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Tramessy",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "url": "https://tramessy.com",
-  "description": "Smart transport management software for truck, bus, and rent-a-car businesses in Bangladesh.",
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "BDT",
-    "price": "1499",
-    "priceValidUntil": "2027-12-31",
-    "availability": "https://schema.org/InStock"
-  },
-  "areaServed": "BD",
-  "inLanguage": ["en", "bn"]
-}
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Tramessy",
+          "operatingSystem": "Web, Android, iOS",
+          "applicationCategory": "BusinessApplication",
+          "url": "https://tramessy.com",
+          "image": "https://tramessy.com/tramessy-software-dashboard_.png",
+          "description": "Tramessy is a smart transport and logistics management software designed for truck, bus, rent-a-car, and fleet operators in Bangladesh to manage trips, expenses, fuel tracking, SMS alerts, and document reminders.",
+          "inLanguage": ["en", "bn"],
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "15"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "1499",
+            "priceCurrency": "BDT",
+            "priceValidUntil": "2027-12-31",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Organization",
+          "name": "Tramessy",
+          "url": "https://tramessy.com",
+          "logo": "https://tramessy.com/favicon.png",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Holding No 18, Road No 03, Nikunja-02",
+            "addressLocality": "Dhaka",
+            "postalCode": "1229",
+            "addressCountry": "BD"
+          },
+          "sameAs": [
+            "https://www.facebook.com/tramessy", 
+            "https://www.linkedin.com/company/tramessy"
+          ]
+        }
+      ]
+    }
 </script>
 <link rel="canonical" href="https://tramessy.com/" />
   </head>
