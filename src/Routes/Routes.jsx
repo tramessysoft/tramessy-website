@@ -12,6 +12,7 @@ import TermsOfService from "../Pages/TermsOfService/TermsOfService";
 import Payment from "../Pages/payment/Payment";
 import Login from "../Pages/Login";
 import Blog from "../Pages/Blog";
+import BlogPost from "../Pages/BlogPost";
 
 const router = createBrowserRouter([
   {
@@ -66,6 +67,10 @@ const router = createBrowserRouter([
       {
         path: "/blog",
         element: <Blog/>
+      },
+      {
+        path: "/blog/:slug",
+        element: <BlogPost/>
       }
     ],
   },

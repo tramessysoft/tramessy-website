@@ -19,7 +19,7 @@ export default function Navbar() {
     { name: t("nav.features"), href: "/features", type: "link" },
     { name: t("nav.pricing"), href: "/package-pricing", type: "link" },
     { name: t("nav.reviews"), href: "review", type: "scroll" },
-    // { name: t("nav.blog"), href: "/blog", type: "link" },
+    { name: t("nav.blog"), href: "/blog", type: "link" },
     { name: t("nav.about"), href: "/about-us", type: "link" },
     { name: t("nav.contact"), href: "/contact-us", type: "link" },
   ];

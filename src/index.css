@@ -52,3 +52,126 @@
 .animate-fade-in-right {
   animation: fade-in-right 0.8s ease-out forwards;
 }
+/* ---------- Blog ---------- */
+.blog-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
+  pointer-events: none;
+}
+
+.blog-scroll {
+  scrollbar-width: none;
+}
+.blog-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.blog-cover-fallback {
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 14px);
+}
+
+.blog-prose {
+  color: #334155;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+.blog-prose > * + * {
+  margin-top: 1.25em;
+}
+.blog-prose h2 {
+  margin-top: 2.2em;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #0f172a;
+}
+.blog-prose h3 {
+  margin-top: 1.8em;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #0f172a;
+}
+.blog-prose h2 + *,
+.blog-prose h3 + * {
+  margin-top: 0.6em;
+}
+.blog-prose a {
+  color: #11375b;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #14b8a6;
+  text-underline-offset: 3px;
+}
+.blog-prose strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.4em;
+}
+.blog-prose ul {
+  list-style: disc;
+}
+.blog-prose ol {
+  list-style: decimal;
+}
+.blog-prose li + li {
+  margin-top: 0.4em;
+}
+.blog-prose li::marker {
+  color: #14b8a6;
+}
+.blog-prose blockquote {
+  border-left: 3px solid #14b8a6;
+  padding-left: 1.25em;
+  font-style: italic;
+  color: #475569;
+}
+.blog-prose img {
+  border-radius: 0.75rem;
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.blog-prose code {
+  background: #f1f5f9;
+  border-radius: 0.3rem;
+  padding: 0.15em 0.4em;
+  font-size: 0.9em;
+}
+.blog-prose pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.25em;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+.blog-prose pre code {
+  background: none;
+  padding: 0;
+}
+.blog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.blog-prose th,
+.blog-prose td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.6em 0.75em;
+  text-align: left;
+}
+.blog-prose hr {
+  border-color: #e2e8f0;
+  margin: 2.5em 0;
+}
