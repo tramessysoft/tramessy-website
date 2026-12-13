@@ -175,3 +175,10 @@
   border-color: #e2e8f0;
   margin: 2.5em 0;
 }
+
+/* Tramessy AI chat (Botpress): sit above the WhatsApp button instead of on top of it.
+   The same rules are also pasted into Botpress > Webchat > Styles (see docs/ai-agent/BOTPRESS_SETUP.md). */
+.bpFabWrapper {
+  bottom: 6.5rem !important;
+  right: 1.5rem !important;
+}

@@ -1,9 +1,31 @@
 import { useState, useEffect, useRef } from "react";
-import { ChevronDown, LogIn, Menu, X } from "lucide-react";
+import { LogIn, Menu, UserRound, X } from "lucide-react";
 import logo from "../../assets/logo.svg";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import LanguageSwitcher from "../../components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
+import { useCustomerAuth, useTr } from "../CustomerAuthContext";
+
+// Signed out: "Sign in". Signed in: the customer's first name, linking to their dashboard.
+function AccountButton({ onNavigate }) {
+  const tr = useTr();
+  const { customer } = useCustomerAuth();
+  const signedIn = Boolean(customer);
+  const Icon = signedIn ? UserRound : LogIn;
+
+  return (
+    <Link
+      to={signedIn ? "/dashboard" : "/signin"}
+      onClick={onNavigate}
+      className="flex items-center gap-2 rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-primary hover:text-primary"
+    >
+      <Icon className="h-4 w-4" aria-hidden="true" />
+      <span className="max-w-[9rem] truncate">
+        {signedIn ? customer.name.split(" ")[0] : tr("Sign in", "সাইন ইন")}
+      </span>
+    </Link>
+  );
+}
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -133,13 +155,7 @@ export default function Navbar() {
               <div>
                 <LanguageSwitcher />
               </div>
-              {/* <Link to="/contact-us"> */}
-              {/* <Link to="/signin">
-              <button className="flex items-center gap-2 rounded-lg border border-card-border bg-surface px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-input">
-                  <LogIn className="h-4 w-4" aria-hidden="true" />
-                  Sign in
-                </button>
-                </Link> */}
+              <AccountButton />
               <button
                 onClick={handleCtaClick}
                 className="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-lg transition-all duration-300 font-medium transform hover:scale-105"
@@ -190,11 +206,7 @@ export default function Navbar() {
                 <div>
                   <LanguageSwitcher />
                 </div>
-                {/* <Link to="/contact-us"> */}
-                {/* <button className="flex items-center gap-2 rounded-lg border border-card-border bg-surface px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-input">
-                  <LogIn className="h-4 w-4" aria-hidden="true" />
-                  Sign in
-                </button> */}
+                <AccountButton onNavigate={() => setIsMenuOpen(false)} />
                 <button
                   onClick={handleCtaClick}
                   className="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-lg transition-all duration-300 font-medium transform hover:scale-105"

@@ -10,7 +10,11 @@ import RefundsPolicy from "../Pages/RefundPolicy/RefundPolicy";
 import PrivacyPolicy from "../Pages/PrivacyPolicy/PrivacyPolicy";
 import TermsOfService from "../Pages/TermsOfService/TermsOfService";
 import Payment from "../Pages/payment/Payment";
-import Login from "../Pages/Login";
+import SignIn from "../Pages/Account/SignIn";
+import SignUp from "../Pages/Account/SignUp";
+import DashboardLayout from "../Pages/Account/DashboardLayout";
+import DashboardOverview from "../Pages/Account/DashboardOverview";
+import DashboardProfile from "../Pages/Account/DashboardProfile";
 import Blog from "../Pages/Blog";
 import BlogPost from "../Pages/BlogPost";
 
@@ -62,7 +66,19 @@ const router = createBrowserRouter([
       },
       {
         path: "/signin",
-        element: <Login/>
+        element: <SignIn/>
+      },
+      {
+        path: "/signup",
+        element: <SignUp/>
+      },
+      {
+        path: "/dashboard",
+        element: <DashboardLayout/>,
+        children: [
+          { index: true, element: <DashboardOverview/> },
+          { path: "profile", element: <DashboardProfile/> },
+        ],
       },
       {
         path: "/blog",
